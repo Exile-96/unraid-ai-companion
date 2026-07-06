@@ -1,34 +1,36 @@
 # Unraid AI Companion
 
-Read-only API for exposing Unraid server status to AI assistants such as Open WebUI.
+Read-only MCP tool server for connecting Open WebUI to an Unraid server.
 
-## Current endpoints
+## Current tools
 
-- `GET /health`
-- `GET /system`
-- `GET /docker`
-- `GET /docker/{container_name}/logs?tail=100`
+- `health`
+- `system_status`
+- `list_containers`
+- `container_logs`
 
-## Run locally with Docker Compose
+## Run on Unraid
 
 ```bash
+git clone https://github.com/Exile-96/unraid-ai-companion.git
+cd unraid-ai-companion
 docker compose up -d --build
 ```
 
-## Test
+The MCP SSE endpoint will be available on:
 
-```bash
-curl http://localhost:8088/health
-curl http://localhost:8088/system
-curl http://localhost:8088/docker
+```text
+http://YOUR_UNRAID_IP:8000/sse
 ```
 
-## Unraid notes
+## Open WebUI
 
-The container mounts Docker's socket as read-only:
+In Open WebUI, add an MCP server / external tool pointing to:
 
-```yaml
-/var/run/docker.sock:/var/run/docker.sock:ro
+```text
+http://YOUR_UNRAID_IP:8000/sse
 ```
 
-This first version is intended to be read-only. Do not add write actions until confirmation and permission controls exist.
+## Security
+
+This first version is read-only. It mounts Docker's socket as read-only and exposes only status/logging tools.
