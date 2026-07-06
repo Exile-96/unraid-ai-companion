@@ -4,7 +4,7 @@ from app.docker_tools import get_container_logs, list_containers
 from app.system_tools import get_system_status
 
 app = FastAPI(
-    title="Unraid AI Companion",
+    title="RackGPT",
     description="Read-only tools for exposing Unraid server status to AI assistants.",
     version="0.1.0",
 )
@@ -12,7 +12,7 @@ app = FastAPI(
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "unraid-ai-companion", "version": "0.1.0"}
+    return {"status": "ok", "service": "rackgpt", "version": "0.1.0"}
 
 
 @app.get("/system")

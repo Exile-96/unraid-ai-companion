@@ -1,4 +1,4 @@
-# Unraid AI Companion
+# RackGPT
 
 Read-only MCP tool server for connecting Open WebUI to an Unraid server.
 
@@ -12,8 +12,8 @@ Read-only MCP tool server for connecting Open WebUI to an Unraid server.
 ## Run on Unraid
 
 ```bash
-git clone https://github.com/Exile-96/unraid-ai-companion.git
-cd unraid-ai-companion
+git clone https://github.com/Exile-96/rackgpt.git
+cd rackgpt
 docker compose up -d --build
 ```
 

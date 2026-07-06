@@ -1,7 +1,7 @@
 services:
-  unraid-ai-companion:
+  rackgpt:
     build: .
-    container_name: unraid-ai-companion
+    container_name: rackgpt
     ports:
       - "8000:8000"
     volumes:

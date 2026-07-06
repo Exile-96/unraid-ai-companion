@@ -8,13 +8,13 @@ from app.services.docker_service import list_containers as docker_list_container
 from app.services.docker_service import get_container_logs as docker_get_container_logs
 from app.services.system_service import get_system_status as system_get_status
 
-mcp = FastMCP("Unraid AI Companion")
+mcp = FastMCP("RackGPT")
 
 
 @mcp.tool()
 def health() -> dict[str, str]:
-    """Check whether the Unraid AI Companion MCP server is running."""
-    return {"status": "ok", "service": "unraid-ai-companion", "mode": "read-only"}
+    """Check whether the RackGPT MCP server is running."""
+    return {"status": "ok", "service": "rackgpt", "mode": "read-only"}
 
 
 @mcp.tool()
